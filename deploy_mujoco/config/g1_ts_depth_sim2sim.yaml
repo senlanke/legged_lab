@@ -1,0 +1,159 @@
+# MuJoCo sim2sim for G1 TS-Depth. TorchScript policy:
+#   forward(obs, depth_obs, gru_hidden) -> (actions, gru_hidden_next)
+
+policy_path: "policy/g1_ts_depth_policy.pt"
+
+gru_num_layers: 1
+gru_hidden_size: 512
+xml_path: "g1_description/g1_29dof_ts_depth_stairs.xml"
+
+simulation_duration: 600.0
+simulation_dt: 0.005
+control_decimation: 4
+
+# Isaac Lab articulation joint order for UNITREE_G1_29DOF_CFG.
+joint_names:
+  - left_hip_pitch_joint
+  - right_hip_pitch_joint
+  - waist_yaw_joint
+  - left_hip_roll_joint
+  - right_hip_roll_joint
+  - waist_roll_joint
+  - left_hip_yaw_joint
+  - right_hip_yaw_joint
+  - waist_pitch_joint
+  - left_knee_joint
+  - right_knee_joint
+  - left_shoulder_pitch_joint
+  - right_shoulder_pitch_joint
+  - left_ankle_pitch_joint
+  - right_ankle_pitch_joint
+  - left_shoulder_roll_joint
+  - right_shoulder_roll_joint
+  - left_ankle_roll_joint
+  - right_ankle_roll_joint
+  - left_shoulder_yaw_joint
+  - right_shoulder_yaw_joint
+  - left_elbow_joint
+  - right_elbow_joint
+  - left_wrist_roll_joint
+  - right_wrist_roll_joint
+  - left_wrist_pitch_joint
+  - right_wrist_pitch_joint
+  - left_wrist_yaw_joint
+  - right_wrist_yaw_joint
+
+default_joint_pos:
+  - -0.1
+  - -0.1
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.3
+  - 0.3
+  - 0.3
+  - 0.3
+  - -0.2
+  - -0.2
+  - 0.25
+  - -0.25
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.97
+  - 0.97
+  - 0.15
+  - -0.15
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+
+kps:
+  - 100.0
+  - 100.0
+  - 200.0
+  - 100.0
+  - 100.0
+  - 40.0
+  - 100.0
+  - 100.0
+  - 40.0
+  - 150.0
+  - 150.0
+  - 40.0
+  - 40.0
+  - 40.0
+  - 40.0
+  - 40.0
+  - 40.0
+  - 40.0
+  - 40.0
+  - 40.0
+  - 40.0
+  - 40.0
+  - 40.0
+  - 40.0
+  - 40.0
+  - 40.0
+  - 40.0
+  - 40.0
+  - 40.0
+kds:
+  - 2.0
+  - 2.0
+  - 5.0
+  - 2.0
+  - 2.0
+  - 5.0
+  - 2.0
+  - 2.0
+  - 5.0
+  - 4.0
+  - 4.0
+  - 1.0
+  - 1.0
+  - 2.0
+  - 2.0
+  - 1.0
+  - 1.0
+  - 2.0
+  - 2.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+
+num_actions: 29
+action_scale: 0.25
+
+# Policy observation scaling: base_ang_vel | projected_gravity | velocity_commands
+# | joint_pos_rel | joint_vel_rel | last_action.
+scale_base_ang_vel: 0.25
+scale_joint_vel: 0.05
+scale_last_action: 0.1
+scale_vel_cmd: [1.0, 1.0, 0.25]
+
+depth_camera_name: "depth_cam"
+depth_image_height: 30
+depth_image_width: 40
+depth_max: 2.0
+
+show_depth: true
+depth_display_scale: 4
+depth_display_window: "g1_ts_depth"
+
+debug_cam_viz: true
+debug_cam_stride: 4
+debug_cam_ray_length: 2.0

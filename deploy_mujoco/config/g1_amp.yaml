@@ -1,0 +1,73 @@
+xml_path: "g1_description/g1_29dof_rev_1_0.xml"
+policy_path: "policy/policy_get_up.pt"
+
+simulation_duration: 60.0
+simulation_dt: 0.001
+control_decimation: 20
+
+joint_names: [
+  "left_hip_pitch_joint", "right_hip_pitch_joint", "waist_yaw_joint",
+  "left_hip_roll_joint", "right_hip_roll_joint", "waist_roll_joint",
+  "left_hip_yaw_joint", "right_hip_yaw_joint", "waist_pitch_joint",
+  "left_knee_joint", "right_knee_joint", "left_shoulder_pitch_joint", "right_shoulder_pitch_joint",
+  "left_ankle_pitch_joint", "right_ankle_pitch_joint", "left_shoulder_roll_joint", "right_shoulder_roll_joint",
+  "left_ankle_roll_joint", "right_ankle_roll_joint", "left_shoulder_yaw_joint", "right_shoulder_yaw_joint",
+  "left_elbow_joint", "right_elbow_joint", "left_wrist_roll_joint", "right_wrist_roll_joint",
+  "left_wrist_pitch_joint", "right_wrist_pitch_joint", "left_wrist_yaw_joint", "right_wrist_yaw_joint"
+]
+
+key_body_names: [
+  "left_ankle_roll_link",
+  "right_ankle_roll_link",
+  "left_wrist_yaw_link",
+  "right_wrist_yaw_link",
+  "left_shoulder_roll_link",
+  "right_shoulder_roll_link",
+]
+
+kps: [
+  100.0, 100.0, 200.0,
+  100.0, 100.0, 40.0,
+  100.0, 100.0, 40.0,
+  150.0, 150.0, 40.0, 40.0,
+  40.0, 40.0, 40.0, 40.0,
+  40.0, 40.0, 40.0, 40.0,
+  40.0, 40.0, 40.0, 40.0,
+  40.0, 40.0, 40.0, 40.0,
+]
+
+kds: [
+  2.0, 2.0, 5.0,
+  2.0, 2.0, 5.0,
+  2.0, 2.0, 5.0,
+  4.0, 4.0, 1.0, 1.0,
+  2.0, 2.0, 1.0, 1.0,
+  2.0, 2.0, 1.0, 1.0,
+  1.0, 1.0, 1.0, 1.0,
+  1.0, 1.0, 1.0, 1.0,
+]
+
+default_joint_pos: [
+  -0.1, -0.1, 0.0,
+  0.0, 0.0, 0.0,
+  0.0, 0.0, 0.0,
+  0.3, 0.3, 0.3, 0.3,
+  -0.2, -0.2, 0.25, -0.25,
+  0.0, 0.0, 0.0, 0.0,
+  0.97, 0.97, 0.15, -0.15,
+  0.0, 0.0, 0.0, 0.0,
+]
+
+num_obs: 114
+history_length: 5
+base_ang_vel_scale: 1.0
+root_local_rot_tan_norm_scale: 1.0
+velocity_commands_scale: 1.0
+joint_pos_scale: 1.0
+joint_vel_scale: 1.0
+action_scale: 1.0
+key_body_pos_b_scale: 1.0
+
+num_actions: 29
+action_joint_pos_scale: 0.25
+

@@ -1,0 +1,125 @@
+# MuJoCo sim2sim for Go2 TS-Depth. TorchScript policy::
+#   forward(obs, depth_obs, gru_hidden) -> (actions, gru_hidden_next)
+# Defaults match ``Go2TSDepthRunnerCfg``: GRU 512 × 1 layer.
+
+policy_path: "policy/go_ts_depth_policy.pt"
+
+gru_num_layers: 1
+gru_hidden_size: 512
+xml_path: "go2_description/scene.xml"
+
+simulation_duration: 600.0
+simulation_dt: 0.005
+control_decimation: 4
+
+# Match Isaac Lab articulation joint order (USD PhysX: breadth-first from root —
+# all hips, then all thighs, then all calves). Same child order as MuJoCo ``go2.xml``
+# under ``base``: FL, FR, RL, RR. **Not** ``joint_sdk_names`` (leg-major FR→FL→RR→RL).
+joint_names:
+  - FL_hip_joint
+  - FR_hip_joint
+  - RL_hip_joint
+  - RR_hip_joint
+  - FL_thigh_joint
+  - FR_thigh_joint
+  - RL_thigh_joint
+  - RR_thigh_joint
+  - FL_calf_joint
+  - FR_calf_joint
+  - RL_calf_joint
+  - RR_calf_joint
+
+# Default pose (rad) — **MUST match** IsaacLab training cfg
+# ``Go2TSDepthEnvCfg.__post_init__`` ``robot.init_state.joint_pos``:
+#   ``.*_hip_joint``   : 0.0
+#   ``.*_thigh_joint`` : 0.8
+#   ``.*_calf_joint``  : -1.5
+# ``JointPositionActionCfg(use_default_offset=True)`` means
+# ``target = action × scale + default``, so any mismatch here directly
+# offsets the policy's effective set-points.
+default_joint_pos:
+  # hips (all 0.0)
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  # thighs (all 0.8)
+  - 0.8
+  - 0.8
+  - 0.8
+  - 0.8
+  # calves (all -1.5)
+  - -1.5
+  - -1.5
+  - -1.5
+  - -1.5
+
+# PD gains — **MUST match** IsaacLab training cfg
+# ``Go2TSDepthEnvCfg.__post_init__`` overrides ``GO2HV`` actuators with
+# ``stiffness = 30.0`` and ``damping = 0.75`` for all joints (LeggedGym-Ex
+# ``Go2TSDepthCfg.control`` overriding LeggedRobot defaults of 20 / 0.5).
+kps:
+  - 30.0
+  - 30.0
+  - 30.0
+  - 30.0
+  - 30.0
+  - 30.0
+  - 30.0
+  - 30.0
+  - 30.0
+  - 30.0
+  - 30.0
+  - 30.0
+kds:
+  - 0.75
+  - 0.75
+  - 0.75
+  - 0.75
+  - 0.75
+  - 0.75
+  - 0.75
+  - 0.75
+  - 0.75
+  - 0.75
+  - 0.75
+  - 0.75
+
+num_actions: 12
+# Isaac ``JointPositionActionCfg`` scale for Go2 TS-Depth.
+action_scale: 0.25
+
+# Policy observation scaling — must match ``Go2TSDepthObservationsCfg.PolicyCfg`` (no corruption at deploy).
+scale_base_ang_vel: 0.25
+scale_joint_vel: 0.05
+scale_last_action: 0.1
+# velocity_commands scale tuple (vx, vy, wz)
+scale_vel_cmd: [1.0, 1.0, 0.25]
+
+# Depth — perspective pinhole camera matching IsaacLab
+# ``go2_ts_depth_env_cfg.py::Go2TSDepthSceneCfg.depth_scanner`` exactly:
+#   * Camera mount + intrinsics live in ``go2_description/go2.xml`` under
+#     ``<body name="base">`` as ``<camera name="depth_cam" ... fovy="59.84"/>``
+#     (pos, quat, fovy mirror IsaacLab's ``OffsetCfg + PinholeCameraPatternCfg``).
+#   * Deploy script renders depth via ``mujoco.Renderer(model, H, W)`` with
+#     ``enable_depth_rendering()`` — native OpenGL Z-buffer linearised to metres
+#     (= ``distance_to_image_plane`` in IsaacLab terminology).
+depth_camera_name: "depth_cam"
+depth_image_height: 30          # = ``_DEPTH_IMAGE_HEIGHT`` in env cfg
+depth_image_width:  40          # = ``_DEPTH_IMAGE_WIDTH``  in env cfg
+depth_max: 2.0                  # = ``_DEPTH_MAX_DEPTH``     in env cfg
+
+# Normalized depth preview (policy input). Default on; requires ``opencv-python``. SSH headless: ``--no-show-depth``.
+show_depth: true
+depth_display_scale: 4
+depth_display_window: "go2_ts_depth"
+
+# In-MuJoCo-viewer overlay: yellow camera sphere + FOV frustum wireframe + red
+# ground-hit dots showing exactly where each pinhole pixel lands on the terrain.
+# Default on; use ``--no-debug-cam-viz`` (or set false here) to hide. Stride controls
+# dot density (4 → ~75 dots for 30×40). ``ray_length`` is the visible frustum length.
+debug_cam_viz: true
+debug_cam_stride: 4
+debug_cam_ray_length: 2.0
+
+

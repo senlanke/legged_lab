@@ -1,0 +1,50 @@
+<mujoco model="go2 scene">
+  <include file="go2.xml"/>
+
+  <statistic center="0 0 0.1" extent="0.8"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="-130" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+      <!-- Stair flight: 10 up + 6-tread platform + 10 down. **All boxes identical**
+           — half-extents 0.15 × 3.0 × 0.075. Platform: step10–step15 at z = 1.425 m
+           (1.5 m long); descent from step16; step1 / step24 on ground. -->
+      <geom name="step1"  type="box" size="0.15 3.0 0.075" pos="2.0 0 0.075" />
+      <geom name="step2"  type="box" size="0.15 3.0 0.075" pos="2.3 0 0.225" />
+      <geom name="step3"  type="box" size="0.15 3.0 0.075" pos="2.6 0 0.375" />
+      <geom name="step4"  type="box" size="0.15 3.0 0.075" pos="2.9 0 0.525" />
+      <geom name="step5"  type="box" size="0.15 3.0 0.075" pos="3.2 0 0.675" />
+      <geom name="step6"  type="box" size="0.15 3.0 0.075" pos="3.5 0 0.825" />
+      <geom name="step7"  type="box" size="0.15 3.0 0.075" pos="3.8 0 0.975" />
+      <geom name="step8"  type="box" size="0.15 3.0 0.075" pos="4.1 0 1.125" />
+      <geom name="step9"  type="box" size="0.15 3.0 0.075" pos="4.4 0 1.275" />
+      <geom name="step10" type="box" size="0.15 3.0 0.075" pos="4.7 0 1.425" />
+      <geom name="step11" type="box" size="0.15 3.0 0.075" pos="5.0 0 1.425" />
+      <geom name="step12" type="box" size="0.15 3.0 0.075" pos="5.3 0 1.425" />
+      <geom name="step13" type="box" size="0.15 3.0 0.075" pos="5.6 0 1.425" />
+      <geom name="step14" type="box" size="0.15 3.0 0.075" pos="5.9 0 1.425" />
+      <geom name="step15" type="box" size="0.15 3.0 0.075" pos="6.2 0 1.425" />
+      <geom name="step16" type="box" size="0.15 3.0 0.075" pos="6.5 0 1.275" />
+      <geom name="step17" type="box" size="0.15 3.0 0.075" pos="6.8 0 1.125" />
+      <geom name="step18" type="box" size="0.15 3.0 0.075" pos="7.1 0 0.975" />
+      <geom name="step19" type="box" size="0.15 3.0 0.075" pos="7.4 0 0.825" />
+      <geom name="step20" type="box" size="0.15 3.0 0.075" pos="7.7 0 0.675" />
+      <geom name="step21" type="box" size="0.15 3.0 0.075" pos="8.0 0 0.525" />
+      <geom name="step22" type="box" size="0.15 3.0 0.075" pos="8.3 0 0.375" />
+      <geom name="step23" type="box" size="0.15 3.0 0.075" pos="8.6 0 0.225" />
+      <geom name="step24" type="box" size="0.15 3.0 0.075" pos="8.9 0 0.075" />
+  </worldbody>
+</mujoco>
